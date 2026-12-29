@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cosmic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nadeem Kaladgi — Full Stack Developer &amp; AI Builder</title>
+  <meta name="description" content="Portfolio of Nadeem Kaladgi — Full Stack Developer, AI Builder &amp; BCA '27 Software Engineering Intern Candidate crafting scalable web platforms, 3D WebGL apps, and security tools." />
+  <meta name="theme-color" content="#0a0616" />
+
+  <!-- Open Graph / Recruiter Share Preview -->
+  <meta property="og:title" content="Nadeem Kaladgi — Full Stack Developer &amp; AI Builder" />
+  <meta property="og:description" content="10+ projects shipped across Full Stack Web, AI Systems, 3D WebGL, and Cybersecurity. Open for Internships &amp; Full-Stack Roles." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Editorial Serif + Tech Sans + Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Favicon (Inline SVG Data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0618'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif' font-weight='800' font-size='26'%3ENK%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="style.css?v=2" />
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('intro-anim');
+    }
+  </script>
+</head>
+<body>
+  <!-- ================= REAL-TIME 3D SPACE & ORBITAL CANVAS ================= -->
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-a" aria-hidden="true"></div>
+  <div class="ambient-glow glow-b" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+
+  <!-- ================= FLOATING GLASSMORPHIC PILL NAVBAR (Video 1 Inspired) ================= -->
+  <header class="top-header" id="top-header">
+    <a href="#home" class="brand-chip" aria-label="Nadeem Kaladgi Home">
+      <span class="brand-monogram">NK</span>
+      <span class="brand-text">Nadeem<span class="accent-dot">.</span>dev</span>
+    </a>
+
+    <nav class="pill-nav" id="pill-nav" aria-label="Primary navigation">
+      <a href="#home" class="nav-pill active" data-section="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#about" class="nav-pill" data-section="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>About</span>
+      </a>
+      <a href="#projects" class="nav-pill" data-section="projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Projects</span>
+      </a>
+      <a href="#services" class="nav-pill" data-section="services">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>Skills</span>
+      </a>
+      <a href="#contact" class="nav-pill" data-section="contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>Contact</span>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="theme-switch" id="theme-switch" title="Switch Theme Accent" aria-label="Switch portfolio color theme">
+        <span class="theme-orb" aria-hidden="true"></span>
+        <span id="theme-label">Cosmic</span>
+      </button>
+      <a href="Nadeem_Kaladgi_Resume.pdf" download="Nadeem_Kaladgi_Resume.pdf" class="header-cv-btn">
+        <span>CV</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION (Video 2 Giant PORTFOLIO + Arch Portal + Sequential Reveals) ================= -->
+    <section id="home" class="hero-section">
+      <!-- Giant Editorial Watermark & Cinematic Video-Style Opening -->
+      <div class="hero-watermark-wrap" aria-hidden="true">
+        <div class="hero-orbit-dashed"></div>
+        <div class="hero-orbit-dashed inner"></div>
+        <div class="hero-watermark" id="hero-watermark">PORTFOLIO</div>
+        <div class="intro-subline">FULL STACK DEVELOPER &nbsp;&bull;&nbsp; AI BUILDER</div>
+        <div class="intro-hairline"></div>
+        <div class="hero-light-sweep"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Left Column: Developer Identity & Recruiter CTAs -->
+        <div class="hero-content">
+          <div class="hero-badges-row seq-item" style="--d: 2.24s;">
+            <span class="status-badge">
+              <span class="dot-live"></span>
+              Open for Internships &amp; Full-Stack Roles
+            </span>
+            <span class="meta-badge">BCA '27 &bull; Vijayapura, IN</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-line"><span class="title-line-inner" style="--d: 2.38s;">Hi, I&rsquo;m</span></span>
+            <span class="title-line"><span class="title-line-inner gradient-name" style="--d: 2.52s;">Nadeem Kaladgi</span></span>
+          </h1>
+
+          <div class="hero-role-line seq-item" style="--d: 2.68s;">
+            <span class="role-prefix">Role //</span>
+            <span class="typed-role" id="typed-role">Full Stack Developer &amp; AI Builder</span>
+            <span class="type-caret" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-bio seq-item" style="--d: 2.82s;">
+            Computer Applications undergraduate engineering scalable <strong>Full-Stack web platforms</strong>,
+            interactive <strong>3D WebGL experiences</strong>, and <strong>AI-powered applications</strong>.
+            Focused on clean architecture, responsive UI/UX, and production-ready performance.
+          </p>
+
+          <div class="hero-meta-strip seq-item" style="--d: 2.95s;">
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Vijayapura, Karnataka
+            </span>
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              10+ Projects Built
+            </span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn-primary seq-pop" style="--d: 3.08s;">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="Nadeem_Kaladgi_Resume.pdf" download="Nadeem_Kaladgi_Resume.pdf" class="btn-glass seq-pop" style="--d: 3.18s;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download CV</span>
+            </a>
+            <a href="#contact" class="btn-outline seq-pop" style="--d: 3.28s;">Hire Me</a>
+          </div>
+
+          <div class="hero-socials">
+            <span class="social-label seq-item" style="--d: 3.36s;">Connect:</span>
+            <a href="https://github.com/nadeemkaladgi7-source" target="_blank" rel="noopener noreferrer" class="social-circle seq-pop" style="--d: 3.42s;" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/nadeem-kaladgi" target="_blank" rel="noopener noreferrer" class="social-circle seq-pop" style="--d: 3.49s;" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="https://instagram.com/mr_perfect__322" target="_blank" rel="noopener noreferrer" class="social-circle seq-pop" style="--d: 3.56s;" aria-label="Instagram @mr_perfect__322">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="mailto:nadeemkaladgi7@gmail.com" class="social-circle seq-pop" style="--d: 3.63s;" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Center-Right Column: Clean Unobstructed Arch Portal Portrait -->
+        <div class="hero-visual">
+          <div class="portal-stage tilt-card" data-tilt-intensity="8">
+            <div class="portal-halo" aria-hidden="true"></div>
+
+            <div class="arch-portal">
+              <div class="arch-photo-frame">
+                <img
+                  src="nadeem-portrait.jpg"
+                  data-fallback="./nadeem-portrait.jpg"
+                  alt="Nadeem Kaladgi — Full Stack Developer & AI Builder"
+                  class="arch-portrait-img"
+                  width="864"
+                  height="1152"
+                  loading="eager"
+                  decoding="sync"
+                  fetchpriority="high"
+                />
+                <div class="arch-vignette" aria-hidden="true"></div>
+              </div>
+              <div class="arch-inner-glow" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Far-Right Column: Video-Style Cascading Stats & Specialty Stack (One After Another) -->
+        <aside class="hero-showcase-rail" aria-label="Key highlights and core specialties">
+          <div class="rail-stat-head seq-pop" style="--d: 3.12s;">
+            <span class="rail-stat-num">10+</span>
+            <span class="rail-stat-sub">Projects <br />Shipped</span>
+            <span class="rail-stat-tag">BCA &rsquo;27 &bull; Full Stack &amp; AI</span>
+          </div>
+
+          <ul class="rail-pill-list">
+            <li class="rail-pill seq-pop" style="--d: 3.28s;">
+              <span class="rail-dot" aria-hidden="true"></span>
+              <span>Full Stack Web</span>
+            </li>
+            <li class="rail-pill seq-pop" style="--d: 3.42s;">
+              <span class="rail-dot" aria-hidden="true"></span>
+              <span>AI &amp; Voice Systems</span>
+            </li>
+            <li class="rail-pill seq-pop" style="--d: 3.56s;">
+              <span class="rail-dot" aria-hidden="true"></span>
+              <span>3D WebGL &amp; Motion</span>
+            </li>
+            <li class="rail-pill seq-pop" style="--d: 3.70s;">
+              <span class="rail-dot" aria-hidden="true"></span>
+              <span>PWA &amp; Android APK</span>
+            </li>
+            <li class="rail-pill seq-pop" style="--d: 3.84s;">
+              <span class="rail-dot" aria-hidden="true"></span>
+              <span>Security Tooling</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <a href="#about" class="scroll-cue seq-item" style="--d: 4.02s;" aria-label="Scroll to About section">
+        <span>Scroll</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ================= 01. ABOUT ME & EDUCATION ================= -->
+    <section id="about" class="section">
+      <div class="ghost-number" aria-hidden="true">01</div>
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="section-kicker">01 // INTRODUCTION</span>
+          <h2 class="section-title">About <span class="accent-text">Me</span></h2>
+          <p class="section-lead">Turning practical ideas into fast, polished, and secure full-stack software.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story glass-panel reveal-up">
+            <div class="mini-profile-bar">
+              <img src="nadeem-portrait.jpg" data-fallback="./nadeem-portrait.jpg" alt="Nadeem avatar" class="mini-avatar" loading="eager" />
+              <div>
+                <strong>Nadeem Kaladgi</strong>
+                <span>@nadeemkaladgi7-source &bull; Software Engineering Intern Candidate</span>
+              </div>
+            </div>
+
+            <p>
+              I&rsquo;m a driven <strong>Bachelor of Computer Applications (BCA)</strong> student at
+              <strong>Smt. Kumudben Darbar College, Vijayapura</strong> (Expected 2027), specializing in
+              end-to-end <strong>Full-Stack Development</strong>, <strong>Interactive 3D Web Graphics</strong>,
+              and <strong>Application Security</strong>.
+            </p>
+            <p>
+              From hyperlocal service platforms compiled down to Android APKs (<strong>LocalFix</strong>) and
+              voice-driven 3D companions (<strong>Talking Shinchan AI</strong>) to heuristic cybersecurity dashboards
+              and React/TypeScript management suites (<strong>GrandStay</strong>), I build complete products with
+              clean code and recruiter-grade polish.
+            </p>
+
+            <div class="about-tags">
+              <span>#FullStackEngineering</span>
+              <span>#ReactAndNodeJS</span>
+              <span>#ThreeJSWebGL</span>
+              <span>#AIWorkflows</span>
+              <span>#PWADevelopment</span>
+              <span>#AppSecurity</span>
+            </div>
+
+            <div class="edu-card">
+              <div class="edu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div class="edu-details">
+                <div class="edu-top">
+                  <strong>Bachelor of Computer Applications (BCA)</strong>
+                  <span class="edu-year">2024 &ndash; 2027</span>
+                </div>
+                <p>Smt. Kumudben Darbar College, Vijayapura, Karnataka (Rani Channamma University)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Terminal Profile Card -->
+          <div class="about-terminal glass-panel tilt-card reveal-up delay-1" data-tilt-intensity="6">
+            <div class="terminal-bar">
+              <div class="term-dots" aria-hidden="true">
+                <span class="td-r"></span><span class="td-y"></span><span class="td-g"></span>
+              </div>
+              <span class="term-title">nadeem.profile.json</span>
+              <span class="term-badge">LIVE</span>
+            </div>
+            <pre class="terminal-code"><code><span class="c-punc">{</span>
+  <span class="c-key">"name"</span>: <span class="c-str">"Nadeem Kaladgi"</span>,
+  <span class="c-key">"role"</span>: <span class="c-str">"Full Stack Developer &amp; AI Builder"</span>,
+  <span class="c-key">"degree"</span>: <span class="c-str">"BCA (Expected 2027)"</span>,
+  <span class="c-key">"location"</span>: <span class="c-str">"Vijayapura, Karnataka, India"</span>,
+  <span class="c-key">"stack"</span>: [
+    <span class="c-str">"JavaScript (ES6+)"</span>, <span class="c-str">"React.js"</span>, <span class="c-str">"Node.js"</span>,
+    <span class="c-str">"Python / Flask"</span>, <span class="c-str">"Three.js"</span>, <span class="c-str">"Tailwind CSS"</span>
+  ],
+  <span class="c-key">"shipped"</span>: <span class="c-num">10</span>,
+  <span class="c-key">"focus"</span>: <span class="c-str">"Scalable Web + AI + 3D + Security"</span>,
+  <span class="c-key">"openFor"</span>: <span class="c-str">"Internships &amp; Full-Stack Roles"</span>
+<span class="c-punc">}</span></code></pre>
+
+            <div class="achievements-mini-grid">
+              <div class="ach-box">
+                <strong>Hackathon Finalist</strong>
+                <span>Inter-College Rapid Prototyping</span>
+              </div>
+              <div class="ach-box">
+                <strong>4 Live Deployments</strong>
+                <span>GitHub Pages + Android APK</span>
+              </div>
+              <div class="ach-box">
+                <strong>Full Stack &amp; SOC</strong>
+                <span>Certified Web &amp; Security</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02. FEATURED WORK / PROJECTS (Video 2 3D Mockups + Video 1 Cards) ================= -->
+    <section id="projects" class="section">
+      <div class="ghost-number" aria-hidden="true">02</div>
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="section-kicker">02 // FEATURED WORK</span>
+          <h2 class="section-title">Selected <span class="accent-text">Projects</span></h2>
+          <p class="section-lead">Real applications spanning hyperlocal marketplaces, AI wellness, 3D WebGL, hotel ERP, and cybersecurity.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar reveal-up" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (6)</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full Stack &amp; Web</button>
+          <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; 3D WebGL</button>
+          <button type="button" class="filter-btn" data-filter="security" role="tab" aria-selected="false">Security &amp; Games</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- PROJECT 1: LocalFix (LIVE) -->
+          <article class="project-card glass-panel tilt-card reveal-up" data-category="fullstack" data-tilt-intensity="5">
+            <div class="mockup-stage theme-rose">
+              <span class="mockup-index">01</span>
+              <div class="device-browser">
+                <div class="browser-top">
+                  <span></span><span></span><span></span>
+                  <small>local-fix-vijaypur</small>
+                </div>
+                <div class="browser-body mock-localfix">
+                  <div class="mock-pill">📍 Vijayapura &bull; PWA</div>
+                  <div class="mock-h">Instant Home Services</div>
+                  <div class="mock-tiles">
+                    <div>⚡ Electric</div>
+                    <div>🔧 Plumbing</div>
+                    <div>❄️ AC Care</div>
+                  </div>
+                  <div class="mock-map-bar"><span>GIS Map</span><span>APK Ready</span></div>
+                </div>
+              </div>
+              <div class="device-phone-float">
+                <div class="phone-notch"></div>
+                <div class="phone-ui">
+                  <span class="p-badge">Live Booking</span>
+                  <strong>Verified Pro</strong>
+                  <small>ETA 25 mins</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top-row">
+                <h3>LocalFix Platform</h3>
+                <span class="status-live-pill">Live</span>
+              </div>
+              <p>Hyperlocal on-demand services marketplace for Vijayapura with interactive Leaflet GIS maps, PWA offline caching, and Android APK distribution.</p>
+              <div class="tech-pills">
+                <span>JavaScript</span><span>Tailwind</span><span>Leaflet GIS</span><span>PWA</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/nadeemkaladgi7-source/local-fix-vijaypur" target="_blank" rel="noopener noreferrer" class="proj-btn btn-code">GitHub</a>
+                <a href="https://nadeemkaladgi7-source.github.io/local-fix-vijaypur/" target="_blank" rel="noopener noreferrer" class="proj-btn btn-demo">Live Demo &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: MindFresh AI (LIVE) -->
+          <article class="project-card glass-panel tilt-card reveal-up" data-category="ai" data-tilt-intensity="5">
+            <div class="mockup-stage theme-teal">
+              <span class="mockup-index">02</span>
+              <div class="device-browser">
+                <div class="browser-top">
+                  <span></span><span></span><span></span>
+                  <small>MindFresh-AI</small>
+                </div>
+                <div class="browser-body mock-mindfresh">
+                  <div class="mock-pill">🧠 AI Focus Hub</div>
+                  <div class="mock-h">Relax &amp; Refresh</div>
+                  <div class="mock-wave">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="mock-cards-mini">
+                    <div>Focus Timer</div>
+                    <div>Mood AI</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top-row">
+                <h3>MindFresh AI</h3>
+                <span class="status-live-pill">Live</span>
+              </div>
+              <p>Smart student wellness &amp; focus assistant offering interactive mindfulness workflows, personal habit trackers, and ambient acoustic soundscapes.</p>
+              <div class="tech-pills">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Web Audio</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/nadeemkaladgi7-source/MindFresh-AI" target="_blank" rel="noopener noreferrer" class="proj-btn btn-code">GitHub</a>
+                <a href="https://nadeemkaladgi7-source.github.io/MindFresh-AI/" target="_blank" rel="noopener noreferrer" class="proj-btn btn-demo">Live Demo &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: Talking Shinchan AI -->
+          <article class="project-card glass-panel tilt-card reveal-up" data-category="ai" data-tilt-intensity="5">
+            <div class="mockup-stage theme-amber">
+              <span class="mockup-index">03</span>
+              <div class="device-browser">
+                <div class="browser-top">
+                  <span></span><span></span><span></span>
+                  <small>talking-shinchan-ai</small>
+                </div>
+                <div class="browser-body mock-shinchan">
+                  <div class="mock-3d-orb">
+                    <div class="orb-inner">3D</div>
+                  </div>
+                  <div class="mock-h">WebGL Lip-Sync AI</div>
+                  <div class="mock-chips">
+                    <span>🎙️ Hindi/EN</span>
+                    <span>⚡ Action</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top-row">
+                <h3>Talking Shinchan AI</h3>
+                <span class="status-tag-pill">3D WebGL</span>
+              </div>
+              <p>Interactive 3D character companion rendering custom OBJ/MTL meshes, amplitude-driven lip-sync, gaze tracking, and 60+ bilingual voice dialogues.</p>
+              <div class="tech-pills">
+                <span>Three.js</span><span>WebGL</span><span>Speech API</span><span>Audio API</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/nadeemkaladgi7-source/talking-shinchan-ai" target="_blank" rel="noopener noreferrer" class="proj-btn btn-code">GitHub</a>
+                <a href="https://nadeemkaladgi7-source.github.io/talking-shinchan-ai/" target="_blank" rel="noopener noreferrer" class="proj-btn btn-demo">Live Demo &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4: Phishing Threat & Malicious URL Detector -->
+          <article class="project-card glass-panel tilt-card reveal-up" data-category="security" data-tilt-intensity="5">
+            <div class="mockup-stage theme-cyan">
+              <span class="mockup-index">04</span>
+              <div class="device-browser">
+                <div class="browser-top">
+                  <span></span><span></span><span></span>
+                  <small>soc-phishing-detector</small>
+                </div>
+                <div class="browser-body mock-phish">
+                  <div class="mock-soc-head">
+                    <span>SOC MONITOR</span>
+                    <span class="soc-ok">ARMED</span>
+                  </div>
+                  <div class="mock-url-bar">http://login-verify@192.168.1.4</div>
+                  <div class="mock-score-row">
+                    <span class="risk-high">RISK: 85/100</span>
+                    <span>7 Rules</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top-row">
+                <h3>Phishing Threat Detector</h3>
+                <span class="status-tag-pill">Interactive</span>
+              </div>
+              <p>Python &amp; Flask cybersecurity utility analyzing URLs in real time with multi-factor heuristics (IP hosts, entropy, @ symbols, subdomains) &amp; SQLite logs.</p>
+              <div class="tech-pills">
+                <span>Python</span><span>Flask</span><span>SQLite</span><span>Heuristics</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/nadeemkaladgi7-source/phishing-threat-detector" target="_blank" rel="noopener noreferrer" class="proj-btn btn-code">GitHub</a>
+                <button type="button" class="proj-btn btn-demo" id="open-phish-demo">Test Analyzer &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 5: GrandStay Hotel Management System -->
+          <article class="project-card glass-panel tilt-card reveal-up" data-category="fullstack" data-tilt-intensity="5">
+            <div class="mockup-stage theme-indigo">
+              <span class="mockup-index">05</span>
+              <div class="device-browser">
+                <div class="browser-top">
+                  <span></span><span></span><span></span>
+                  <small>grandstay-hotel</small>
+                </div>
+                <div class="browser-body mock-grandstay">
+                  <div class="mock-pill">🏨 GrandStay ERP</div>
+                  <div class="mock-kpi-row">
+                    <div><strong>92%</strong><small>Occupancy</small></div>
+                    <div><strong>₹4.8L</strong><small>Revenue</small></div>
+                  </div>
+                  <div class="mock-bars">
+                    <span style="height:45%"></span>
+                    <span style="height:75%"></span>
+                    <span style="height:60%"></span>
+                    <span style="height:95%"></span>
+                    <span style="height:82%"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top-row">
+                <h3>GrandStay Hotel System</h3>
+                <span class="status-tag-pill">React + TS</span>
+              </div>
+              <p>Full-stack hospitality management dashboard with React, TypeScript, Recharts analytics, room inventory, guest bookings, check-in, and billing.</p>
+              <div class="tech-pills">
+                <span>React 18</span><span>TypeScript</span><span>Tailwind</span><span>Recharts</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/nadeemkaladgi7-source/grandstay-hotel" target="_blank" rel="noopener noreferrer" class="proj-btn btn-code">GitHub</a>
+                <a href="https://nadeemkaladgi7-source.github.io/grandstay-hotel/" target="_blank" rel="noopener noreferrer" class="proj-btn btn-demo">Live Demo &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 6: Our Special Game Hub (LIVE) -->
+          <article class="project-card glass-panel tilt-card reveal-up" data-category="security" data-tilt-intensity="5">
+            <div class="mockup-stage theme-magenta">
+              <span class="mockup-index">06</span>
+              <div class="device-browser">
+                <div class="browser-top">
+                  <span></span><span></span><span></span>
+                  <small>our-game</small>
+                </div>
+                <div class="browser-body mock-game">
+                  <div class="mock-pill">🎮 Interactive Arcade</div>
+                  <div class="mock-h">Special Game Hub</div>
+                  <div class="mock-tiles">
+                    <div>⚡ Quick Play</div>
+                    <div>🏆 Score</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top-row">
+                <h3>Our Special Game Hub</h3>
+                <span class="status-live-pill">Live</span>
+              </div>
+              <p>Responsive web-based mini-game arcade built with Vanilla JavaScript, featuring tactile UI animations, smooth 60fps gameplay, and mobile touch support.</p>
+              <div class="tech-pills">
+                <span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Canvas</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/nadeemkaladgi7-source/our-game" target="_blank" rel="noopener noreferrer" class="proj-btn btn-code">GitHub</a>
+                <a href="https://nadeemkaladgi7-source.github.io/our-game/" target="_blank" rel="noopener noreferrer" class="proj-btn btn-demo">Live Demo &nearr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03. SKILLS & SERVICES (Video 1 Service Cards + Tech Stack) ================= -->
+    <section id="services" class="section">
+      <div class="ghost-number" aria-hidden="true">03</div>
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="section-kicker">03 // CAPABILITIES</span>
+          <h2 class="section-title">Skills &amp; <span class="accent-text">Services</span></h2>
+          <p class="section-lead">Engineering fast interfaces, reliable backends, interactive 3D visuals, and security-conscious code.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card glass-panel tilt-card reveal-up" data-tilt-intensity="6">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Full Stack Development</h3>
+            <p>End-to-end responsive web applications built with React, Node.js, Express, REST APIs, and clean database modeling.</p>
+            <div class="service-tags">
+              <span>React &amp; Vite</span><span>Node.js</span><span>REST APIs</span>
+            </div>
+          </article>
+
+          <article class="service-card glass-panel tilt-card reveal-up" data-tilt-intensity="6">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v2a6 6 0 0 0 12 0v-2"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+            </div>
+            <h3>AI &amp; Voice Systems</h3>
+            <p>Conversational assistants, Web Speech &amp; Audio pipelines, smart prompt workflows, and real-time multimodal interfaces.</p>
+            <div class="service-tags">
+              <span>LLM Workflows</span><span>Speech AI</span><span>Automation</span>
+            </div>
+          </article>
+
+          <article class="service-card glass-panel tilt-card reveal-up" data-tilt-intensity="6">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4.5v9L12 20l-9-4.5v-9L12 2z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3>3D WebGL &amp; Motion UI</h3>
+            <p>Interactive Three.js scenes, cel-shaded 3D meshes, hardware-accelerated parallax, and 60fps mobile animations.</p>
+            <div class="service-tags">
+              <span>Three.js</span><span>WebGL</span><span>60fps Motion</span>
+            </div>
+          </article>
+
+          <article class="service-card glass-panel tilt-card reveal-up" data-tilt-intensity="6">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>PWA &amp; Mobile Ready</h3>
+            <p>Progressive Web Apps with Service Workers, offline support, mobile-first ergonomics, and Android APK packaging.</p>
+            <div class="service-tags">
+              <span>Service Workers</span><span>Offline Sync</span><span>Android APK</span>
+            </div>
+          </article>
+
+          <article class="service-card glass-panel tilt-card reveal-up" data-tilt-intensity="6">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Security &amp; Heuristic Tools</h3>
+            <p>URL threat triage, input sanitization, OWASP-aware coding practices, SQLite audit logging, and Python security utilities.</p>
+            <div class="service-tags">
+              <span>Python / Flask</span><span>Threat Triage</span><span>SQLite</span>
+            </div>
+          </article>
+
+          <article class="service-card glass-panel tilt-card reveal-up" data-tilt-intensity="6">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+            </div>
+            <h3>Clean UI/UX Design</h3>
+            <p>Recruiter-ready editorial layouts, glassmorphism design systems, accessible typography, and high-contrast interfaces.</p>
+            <div class="service-tags">
+              <span>Tailwind CSS</span><span>Responsive UX</span><span>Prototyping</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Technical Stack Bar -->
+        <div class="stack-strip glass-panel reveal-up">
+          <div class="stack-col">
+            <span class="stack-label">Languages</span>
+            <p>JavaScript (ES6+), TypeScript, Python, SQL, C / C++, HTML5, CSS3</p>
+          </div>
+          <div class="stack-col">
+            <span class="stack-label">Frameworks &amp; Web</span>
+            <p>React.js, Node.js, Express.js, Flask, Tailwind CSS, Three.js, PWA</p>
+          </div>
+          <div class="stack-col">
+            <span class="stack-label">Tools &amp; Databases</span>
+            <p>Git, GitHub, SQLite, VS Code, Vite, Leaflet GIS, Web Audio &amp; Speech APIs</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04. GET IN TOUCH / CONTACT ================= -->
+    <section id="contact" class="section">
+      <div class="ghost-number" aria-hidden="true">04</div>
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="section-kicker">04 // LET&rsquo;S COLLABORATE</span>
+          <h2 class="section-title">Get In <span class="accent-text">Touch</span></h2>
+          <p class="section-lead">Looking for a motivated Full Stack / AI / Software Engineering Intern? Let&rsquo;s connect.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info glass-panel reveal-up">
+            <h3>Direct Contact</h3>
+            <p class="contact-intro">
+              Available for software engineering internships, full-stack developer roles, and freelance web projects. Fast response via email or WhatsApp.
+            </p>
+
+            <div class="contact-items">
+              <div class="contact-row-card">
+                <div class="c-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="c-meta">
+                  <span>Email</span>
+                  <a href="mailto:nadeemkaladgi7@gmail.com">nadeemkaladgi7@gmail.com</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="nadeemkaladgi7@gmail.com" aria-label="Copy email">Copy</button>
+              </div>
+
+              <div class="contact-row-card">
+                <div class="c-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="c-meta">
+                  <span>Phone / WhatsApp</span>
+                  <a href="https://wa.me/918050829879" target="_blank" rel="noopener noreferrer">+91 80508 29879</a>
+                </div>
+                <a href="tel:+918050829879" class="copy-btn">Call</a>
+              </div>
+
+              <div class="contact-row-card">
+                <div class="c-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="c-meta">
+                  <span>Location</span>
+                  <span>Vijayapura, Karnataka, India</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-socials-bar">
+              <a href="https://github.com/nadeemkaladgi7-source" target="_blank" rel="noopener noreferrer" class="social-pill-link">GitHub</a>
+              <a href="https://linkedin.com/in/nadeem-kaladgi" target="_blank" rel="noopener noreferrer" class="social-pill-link">LinkedIn</a>
+              <a href="https://instagram.com/mr_perfect__322" target="_blank" rel="noopener noreferrer" class="social-pill-link">@mr_perfect__322</a>
+              <a href="Nadeem_Kaladgi_Resume.pdf" download="Nadeem_Kaladgi_Resume.pdf" class="social-pill-link">Resume PDF</a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <form class="contact-form glass-panel reveal-up delay-1" id="contact-form">
+            <h3>Send a Message</h3>
+            <div class="field-group">
+              <label for="c-name">Your Name</label>
+              <input id="c-name" type="text" placeholder="Recruiter / Client Name" required />
+            </div>
+            <div class="field-group">
+              <label for="c-email">Your Email</label>
+              <input id="c-email" type="email" placeholder="name@company.com" required />
+            </div>
+            <div class="field-group">
+              <label for="c-msg">Your Message</label>
+              <textarea id="c-msg" rows="4" placeholder="Hi Nadeem, we'd love to discuss an internship or project..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary submit-btn">
+                <span>Send via Email</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+              <button type="button" class="btn-glass" id="send-whatsapp-btn">WhatsApp Direct</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-monogram">NK</span>
+        <span>Nadeem Kaladgi &bull; Full Stack Developer &amp; AI Builder</span>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Top</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/nadeemkaladgi7-source" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/nadeem-kaladgi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://instagram.com/mr_perfect__322" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= INTERACTIVE PHISHING HEURISTIC PREVIEW MODAL ================= -->
+  <div id="phish-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="phish-modal-title">
+    <div class="modal-card glass-panel">
+      <div class="modal-head">
+        <div>
+          <span class="mono-pill"><span class="dot-live"></span>LIVE HEURISTIC SANDBOX</span>
+          <h3 id="phish-modal-title">Phishing Threat &amp; URL Detector</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-phish-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-desc">
+        Browser preview of the Python/Flask heuristic rules from <code>detector.py</code>. Enter any URL to test risk scoring live:
+      </p>
+      <div class="phish-input-row">
+        <input type="text" id="phish-url-input" value="http://192.168.1.4/secure-login-verify@scam-portal.com" aria-label="URL to inspect" />
+        <button type="button" id="run-phish-scan" class="btn-primary">Scan URL</button>
+      </div>
+      <div class="phish-presets">
+        <button type="button" class="preset-chip" data-url="https://github.com/nadeemkaladgi7-source">Safe URL</button>
+        <button type="button" class="preset-chip" data-url="http://secure-login-update-account.verify.free-bonus.example.com/auth">Suspicious URL</button>
+        <button type="button" class="preset-chip" data-url="http://192.168.1.4/login@evil.com">Critical URL</button>
+      </div>
+      <div id="phish-result" class="phish-result"></div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
